@@ -1,1 +1,4 @@
-
+venv/
+__pycache__/
+map.html
+data/US_Accidents_March23.csv
