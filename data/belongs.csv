@@ -1,0 +1,709 @@
+state_id,county_name,zipcode
+OH,Montgomery,45424
+OH,Franklin,43068
+OH,Clermont,45176
+OH,Montgomery,45417
+OH,Montgomery,45459
+OH,Franklin,43081
+OH,Montgomery,45405
+OH,Montgomery,45404
+OH,Franklin,43228
+OH,Montgomery,45420
+OH,Montgomery,45406
+OH,Franklin,43213
+OH,Montgomery,45410
+OH,Montgomery,45402
+OH,Montgomery,45409
+OH,Franklin,43230
+OH,Montgomery,45342
+OH,Franklin,43211
+OH,Licking,43031
+OH,Montgomery,45419
+OH,Franklin,43017
+OH,Franklin,43224
+OH,Franklin,43212
+OH,Franklin,43210
+OH,Fairfield,43110
+OH,Franklin,43219
+OH,Warren,45036
+OH,Clinton,45169
+OH,Montgomery,45414
+OH,Franklin,43205
+OH,Franklin,43220
+OH,Franklin,43232
+OH,Franklin,43204
+OH,Montgomery,45449
+OH,Clermont,45122
+OH,Franklin,43229
+OH,Warren,45068
+OH,Warren,45066
+OH,Fairfield,43112
+OH,Warren,45054
+OH,Cuyahoga,44131
+OH,Cuyahoga,44137
+OH,Franklin,43123
+OH,Hancock,45840
+OH,Franklin,43215
+OH,Greene,45324
+OH,Miami,45356
+OH,Clermont,45157
+OH,Franklin,43202
+OH,Clermont,45103
+OH,Delaware,43021
+OH,Summit,44203
+OH,Summit,44320
+OH,Richland,44903
+OH,Cuyahoga,44135
+OH,Clermont,45106
+OH,Cuyahoga,44109
+OH,Franklin,43110
+OH,Summit,44321
+OH,Licking,43062
+OH,Cuyahoga,44130
+OH,Montgomery,45439
+OH,Franklin,43235
+OH,Franklin,43207
+OH,Montgomery,45403
+OH,Franklin,43203
+OH,Medina,44273
+OH,Richland,44813
+OH,Miami,45373
+OH,Franklin,43201
+OH,Franklin,43223
+OH,Clinton,45177
+OH,Cuyahoga,44129
+OH,Franklin,43227
+OH,Summit,44303
+OH,Franklin,43231
+OH,Cuyahoga,44070
+OH,Franklin,43125
+OH,Franklin,43146
+OH,Crawford,44887
+OH,Summit,44333
+OH,Franklin,43221
+OH,Cuyahoga,44136
+OH,Montgomery,45440
+OH,Pickaway,43113
+OH,Franklin,43085
+OH,Richland,44902
+OH,Franklin,43214
+OH,Adams,45660
+OH,Montgomery,45416
+OH,Greene,45431
+WV,Putnam,25526
+OH,Greene,45385
+OH,Lorain,44035
+OH,Fairfield,43147
+OH,Wayne,44214
+OH,Muskingum,43701
+OH,Wood,45872
+OH,Cuyahoga,44125
+OH,Madison,43143
+OH,Cuyahoga,44144
+OH,Montgomery,45432
+OH,Franklin,43209
+OH,Montgomery,45458
+OH,Miami,45371
+OH,Franklin,43026
+OH,Greene,45430
+OH,Wood,43402
+OH,Warren,45039
+OH,Montgomery,45415
+OH,Lorain,44089
+OH,Clermont,45150
+OH,Cuyahoga,44142
+OH,Greene,45424
+WV,Putnam,25082
+OH,Summit,44314
+OH,Guernsey,43725
+OH,Delaware,43015
+OH,Clermont,45153
+OH,Lorain,44074
+OH,Greene,45432
+OH,Brown,45171
+OH,Delaware,43035
+OH,Cuyahoga,44141
+OH,Ross,45628
+OH,Clinton,45107
+OH,Miami,45312
+OH,Franklin,43222
+OH,Allen,45804
+OH,Clermont,45102
+OH,Franklin,43016
+OH,Allen,45801
+OH,Licking,43055
+OH,Clark,45505
+OH,Montgomery,45429
+OH,Montgomery,45377
+OH,Franklin,43119
+OH,Montgomery,45431
+OH,Fayette,43106
+OH,Gallia,45631
+OH,Franklin,43137
+OH,Erie,44846
+OH,Summit,44307
+OH,Warren,45040
+OH,Licking,43046
+OH,Clark,45344
+OH,Delaware,43074
+OH,Clermont,45160
+OH,Madison,43140
+CA,Solano,94591
+CA,Alameda,94544
+CA,Contra Costa,94595
+CA,Santa Clara,95014
+CA,Santa Clara,95118
+CA,Alameda,94588
+CA,Santa Clara,95112
+CA,San Francisco,94112
+CA,Contra Costa,94563
+CA,Alameda,94551
+CA,Sonoma,94931
+CA,Contra Costa,94520
+CA,Santa Clara,94085
+CA,Alameda,94568
+CA,Sacramento,95828
+CA,Sacramento,95841
+CA,Alameda,94601
+CA,Santa Clara,95002
+CA,Santa Clara,95131
+CA,Santa Clara,95037
+CA,Sonoma,94952
+CA,Contra Costa,94553
+CA,San Mateo,94030
+CA,Sacramento,95660
+CA,Alameda,94541
+CA,Sonoma,95492
+CA,Contra Costa,94507
+CA,Santa Clara,95046
+CA,Sonoma,95448
+CA,San Mateo,94005
+CA,Santa Clara,94303
+CA,San Francisco,94134
+CA,San Francisco,94107
+CA,Santa Clara,95035
+CA,Yolo,95618
+CA,Alameda,94607
+CA,Alameda,94602
+CA,Santa Clara,95128
+CA,Sacramento,95757
+CA,Sacramento,95821
+CA,San Mateo,94019
+CA,San Mateo,94025
+CA,Sacramento,95624
+CA,Alameda,95377
+CA,Sacramento,95608
+CA,Alameda,94606
+CA,Placer,95746
+CA,Alameda,94587
+CA,Contra Costa,94523
+CA,Santa Clara,95122
+CA,San Mateo,94403
+CA,Alameda,94618
+CA,Sacramento,95742
+CA,Nevada,95959
+CA,San Mateo,94303
+CA,Solano,95687
+CA,Placer,95661
+CA,Sacramento,95641
+CA,Sacramento,95837
+CA,Sacramento,95827
+CA,Placer,95648
+CA,Sacramento,95818
+CA,El Dorado,95623
+CA,Marin,94925
+CA,Alameda,94578
+CA,Contra Costa,94526
+CA,Santa Clara,95032
+CA,San Francisco,94129
+CA,Alameda,94546
+CA,San Joaquin,95304
+CA,San Joaquin,95206
+CA,Mendocino,95490
+CA,Sacramento,95819
+CA,Sonoma,95403
+CA,Santa Clara,94022
+CA,Santa Clara,95126
+CA,Contra Costa,94801
+CA,Solano,95620
+CA,Sacramento,95836
+CA,Lake,95464
+CA,Contra Costa,94509
+CA,Napa,94508
+CA,Contra Costa,94597
+CA,Santa Clara,95116
+CA,Santa Clara,95125
+CA,San Francisco,94130
+CA,Alameda,94560
+CA,Marin,94945
+CA,San Mateo,94010
+CA,Sacramento,95833
+CA,Alameda,94586
+CA,El Dorado,95667
+CA,Solano,94534
+CA,Santa Cruz,95066
+CA,San Joaquin,95236
+CA,Santa Clara,95051
+CA,Contra Costa,94806
+CA,Contra Costa,94564
+CA,San Mateo,94063
+CA,Sacramento,95670
+CA,San Mateo,94062
+CA,Monterey,93901
+CA,Sacramento,95822
+CA,Marin,94949
+CA,Sonoma,94954
+CA,Contra Costa,94804
+CA,Santa Cruz,95073
+CA,Monterey,93940
+CA,Monterey,93908
+CA,Solano,94590
+CA,Alameda,94539
+CA,Contra Costa,94547
+CA,Alameda,94621
+CA,Monterey,93955
+CA,Santa Clara,95121
+CA,Sacramento,95823
+CA,Sacramento,95826
+CA,Santa Clara,95070
+CA,San Joaquin,95203
+CA,Alameda,94579
+CA,Santa Clara,95054
+CA,Solano,94503
+CA,Sacramento,95825
+CA,Sacramento,95834
+CA,Sacramento,95693
+CA,Contra Costa,94565
+CA,Nevada,95949
+CA,Santa Cruz,95065
+CA,San Joaquin,95242
+CA,Sonoma,95476
+CA,Sacramento,95842
+CA,Santa Clara,95110
+CA,Placer,95603
+CA,Placer,95678
+CA,Sacramento,95662
+CA,Alameda,94555
+CA,Alameda,94608
+CA,San Mateo,94080
+CA,Alameda,94552
+CA,Sacramento,95838
+CA,Solano,95616
+CA,Sacramento,95817
+CA,San Joaquin,95330
+CA,El Dorado,95682
+CA,Santa Clara,95117
+CA,Nevada,95945
+CA,San Mateo,94066
+CA,San Francisco,94105
+CA,Stanislaus,95351
+CA,Alameda,94566
+CA,Alameda,94605
+CA,San Francisco,94103
+CA,Alameda,94710
+CA,Santa Clara,95020
+CA,San Joaquin,95320
+CA,Contra Costa,94514
+CA,Placer,95663
+CA,Contra Costa,94598
+CA,Sacramento,95621
+CA,El Dorado,95762
+CA,Sacramento,95824
+CA,Alameda,94545
+CA,Alameda,95391
+CA,Contra Costa,94805
+CA,Contra Costa,94530
+CA,Santa Clara,95134
+CA,San Mateo,94402
+CA,Santa Clara,95050
+CA,Solano,94585
+CA,Santa Cruz,95062
+CA,Santa Cruz,95033
+CA,San Joaquin,95377
+CA,San Joaquin,95376
+CA,Yolo,95616
+CA,Sacramento,95628
+CA,Napa,94559
+CA,Alameda,94612
+CA,Sacramento,95835
+CA,Placer,95713
+CA,Alameda,94619
+CA,Sacramento,95820
+CA,Stanislaus,95358
+CA,Alameda,94536
+CA,Placer,95677
+CA,Sacramento,95655
+CA,Santa Clara,94089
+CA,Stanislaus,95356
+CA,Alameda,94611
+CA,Alameda,94538
+CA,Sacramento,95864
+CA,Santa Clara,95129
+CA,Marin,94941
+CA,San Mateo,94401
+CA,San Mateo,94070
+CA,Santa Cruz,95003
+CA,Sonoma,95407
+CA,Contra Costa,94583
+CA,Santa Clara,95133
+CA,San Joaquin,95215
+CA,Alameda,94609
+CA,Yolo,95695
+CA,Sacramento,95814
+CA,Placer,95650
+CA,Sacramento,95630
+CA,San Joaquin,95690
+CA,Solano,94533
+CA,Alameda,94550
+CA,Marin,94952
+CA,Contra Costa,94572
+CA,Alameda,94580
+CA,Marin,94965
+CA,Solano,95688
+CA,Contra Costa,94519
+CA,San Mateo,94028
+CA,San Francisco,94158
+CA,Santa Clara,95033
+CA,Napa,94567
+CA,San Joaquin,95336
+CA,San Mateo,94015
+CA,San Joaquin,95205
+CA,Santa Clara,94087
+CA,San Joaquin,95204
+CA,Calaveras,95245
+CA,Sonoma,95465
+CA,Placer,95658
+CA,Sonoma,95446
+CA,Napa,94515
+CA,Sacramento,95632
+CA,Solano,94589
+CA,Contra Costa,94525
+CA,Sonoma,95442
+CA,Napa,94558
+CA,Sonoma,95401
+CA,Sonoma,94928
+CA,Amador,95642
+CA,San Joaquin,95366
+CA,Contra Costa,94549
+CA,Sonoma,95439
+CA,Alameda,94603
+CA,Alameda,94577
+CA,Contra Costa,94506
+CA,San Mateo,94404
+CA,Sonoma,95472
+CA,Contra Costa,94521
+CA,Santa Clara,95030
+CA,Marin,94964
+CA,Sonoma,95436
+CA,San Benito,95023
+CA,Sacramento,95816
+CA,San Joaquin,95212
+CA,San Francisco,94132
+CA,Marin,94947
+CA,San Joaquin,95219
+CA,Santa Clara,94304
+CA,San Joaquin,95210
+CA,Yolo,95605
+CA,Calaveras,95222
+CA,San Joaquin,95209
+CA,Contra Costa,94596
+CA,San Joaquin,95220
+CA,Calaveras,95252
+CA,Sacramento,95758
+CA,Merced,95315
+CA,Amador,95640
+CA,Napa,94599
+CA,San Francisco,94115
+CA,San Joaquin,95231
+CA,Placer,95722
+CA,Nevada,95946
+CA,Sacramento,95829
+CA,Marin,94903
+CA,San Joaquin,95240
+CA,Sacramento,95638
+CA,Monterey,95012
+CA,El Dorado,95709
+CA,Yolo,95691
+CA,Sacramento,95690
+CA,Sonoma,95497
+CA,Napa,94503
+CA,Santa Cruz,95005
+CA,Santa Cruz,95060
+CA,Monterey,95039
+CA,Monterey,95004
+CA,Sacramento,95626
+CA,Monterey,93960
+CA,San Francisco,94124
+CA,Sutter,95991
+CA,Santa Clara,95023
+CA,Merced,93620
+CA,Nevada,95602
+CA,Stanislaus,95368
+CA,Lake,95458
+CA,Sonoma,95404
+CA,Sacramento,95843
+CA,Sacramento,95673
+CA,Solano,94510
+CA,Santa Clara,94024
+CA,Lake,95457
+CA,Yolo,95694
+CA,Solano,94592
+CA,Stanislaus,95361
+CA,Stanislaus,95380
+CA,San Mateo,94002
+CA,Santa Cruz,95006
+CA,Monterey,93923
+CA,Santa Clara,94041
+CA,Santa Cruz,95076
+CA,Placer,95765
+CA,Sonoma,94515
+CA,San Joaquin,95632
+CA,Placer,95631
+CA,Sacramento,95832
+CA,Yolo,95776
+CA,Fresno,93640
+CA,Stanislaus,95328
+CA,Fresno,93622
+CA,Sonoma,95462
+CA,Alameda,94610
+CA,Santa Clara,95008
+CA,Santa Clara,95123
+CA,Marin,94939
+CA,Marin,94901
+CA,Marin,94946
+CA,Sonoma,94923
+CA,San Francisco,94110
+CA,Napa,94591
+CA,Santa Clara,95138
+CA,Contra Costa,94513
+CA,Alameda,94804
+CA,Santa Clara,94040
+CA,San Mateo,94061
+CA,San Mateo,94074
+CA,Contra Costa,94803
+CA,Solano,94535
+CA,Stanislaus,95360
+CA,Lake,95451
+CA,Monterey,93924
+CA,Sutter,95957
+CA,Santa Clara,94550
+CA,Monterey,93906
+CA,Santa Cruz,95010
+CA,Lake,95453
+CA,Yolo,95679
+CA,Lake,95461
+CA,El Dorado,95634
+CA,Butte,95917
+CA,Stanislaus,95386
+CA,Santa Clara,95111
+CA,Sutter,95659
+CA,Monterey,93907
+CA,Monterey,93926
+CA,Marin,94904
+CA,Santa Clara,94043
+CA,Stanislaus,95363
+CA,Solano,94571
+CA,Sacramento,95815
+CA,Yolo,95937
+CA,Calaveras,95228
+CA,Placer,95701
+CA,Sacramento,95831
+CA,Colusa,95988
+CA,Yuba,95901
+CA,Merced,95388
+CA,Merced,95324
+CA,Mendocino,95482
+CA,Stanislaus,95382
+CA,Sonoma,94951
+CA,Alameda,94705
+CA,Yolo,95612
+CA,Yolo,95627
+CA,Sacramento,95652
+CA,San Joaquin,95207
+CA,El Dorado,95633
+CA,Butte,95966
+CA,San Mateo,94044
+CA,San Mateo,94014
+CA,Santa Clara,95135
+CA,Santa Clara,95132
+CA,Placer,95602
+CA,Merced,93635
+CA,San Joaquin,95337
+CA,Sonoma,95405
+CA,San Francisco,94109
+CA,Sonoma,95409
+CA,Butte,95965
+CA,Stanislaus,95329
+CA,Colusa,95912
+CA,San Benito,95045
+CA,Sonoma,95441
+CA,Sonoma,95450
+CA,Santa Clara,94305
+CA,Santa Clara,95124
+CA,Yuba,95962
+CA,Monterey,93905
+CA,Calaveras,95249
+CA,Glenn,95988
+CA,Yuba,95935
+CA,Yolo,95606
+CA,Sacramento,95811
+CA,Sacramento,95683
+CA,El Dorado,95726
+CA,Mendocino,95449
+CA,Contra Costa,94505
+CA,San Benito,95004
+CA,Santa Clara,94086
+CA,Stanislaus,95307
+CA,Stanislaus,95357
+CA,San Joaquin,95391
+CA,Santa Clara,95130
+CA,Santa Clara,95127
+CA,Contra Costa,94531
+CA,Sacramento,95830
+CA,El Dorado,95672
+CA,Mendocino,95456
+CA,Contra Costa,94588
+CA,El Dorado,95619
+CA,Santa Cruz,95018
+CA,El Dorado,95614
+CA,Contra Costa,94551
+CA,Amador,95665
+CA,Sacramento,94571
+CA,Lake,95485
+CA,Lake,95423
+CA,Merced,95301
+CA,Amador,95685
+CA,San Joaquin,95237
+CA,Santa Clara,95013
+CA,San Francisco,94116
+CA,San Mateo,94060
+CA,San Mateo,94020
+CA,Placer,95747
+CA,Amador,95666
+CA,El Dorado,95651
+CA,Sutter,95626
+CA,Merced,95322
+CA,Merced,95303
+CA,Sonoma,95425
+CA,San Francisco,94114
+CA,Marin,94930
+CA,Santa Clara,94035
+CA,Solano,95690
+CA,Amador,95669
+CA,Contra Costa,94569
+CA,San Mateo,94128
+CA,San Francisco,94118
+CA,Stanislaus,95354
+CA,Nevada,95977
+CA,Napa,94574
+CA,Santa Clara,95140
+CA,Nevada,95960
+CA,Sacramento,95615
+CA,San Francisco,94102
+CA,San Francisco,94123
+CA,Placer,95703
+CA,Stanislaus,95322
+CA,Santa Cruz,95019
+CA,Calaveras,95246
+CA,Merced,95348
+CA,Lake,95422
+CA,Merced,95380
+CA,Sonoma,95444
+CA,Stanislaus,95350
+CA,Colusa,95955
+CA,Merced,95374
+CA,El Dorado,95684
+CA,Yolo,95607
+CA,Stanislaus,95326
+CA,Mendocino,95494
+CA,Santa Clara,95076
+CA,Contra Costa,94517
+CA,Alameda,94613
+CA,Stanislaus,95313
+CA,Marin,94920
+CA,Stanislaus,95230
+CA,Santa Clara,95136
+CA,Nevada,95975
+CA,Yolo,95698
+CA,Monterey,95076
+CA,Mendocino,95445
+CA,Monterey,93933
+CA,San Francisco,94111
+CA,Placer,95715
+CA,Marin,94956
+CA,Nevada,95728
+CA,San Mateo,94038
+CA,San Joaquin,95385
+CA,Calaveras,95236
+CA,Mendocino,95470
+CA,Monterey,93953
+CA,Santa Clara,95148
+CA,Santa Clara,95113
+CA,Colusa,95987
+CA,Sacramento,95610
+CA,Placer,95714
+CA,San Benito,95043
+CA,Contra Costa,94561
+CA,Yuba,95918
+CA,Sutter,95982
+CA,Sierra,95936
+CA,Mendocino,95437
+CA,Solano,94512
+CA,Amador,95629
+CA,Sonoma,95412
+CA,Alameda,94720
+CA,Monterey,93920
+CA,Placer,95724
+CA,Sierra,96125
+CA,Merced,95334
+CA,Tuolumne,95327
+CA,Butte,95948
+CA,Santa Clara,95119
+CA,Sutter,95668
+CA,Alameda,94542
+CA,Santa Cruz,95017
+CA,Sonoma,94922
+CA,Placer,95668
+CA,Placer,95681
+CA,Contra Costa,94611
+CA,Alameda,94501
+CA,San Francisco,94121
+CA,Placer,95717
+CA,San Francisco,94131
+CA,Yuba,95961
+CA,Stanislaus,95316
+CA,Colusa,95932
+CA,Marin,94940
+CA,Alameda,94514
+CA,Sonoma,94972
+CA,Amador,95689
+CA,Sonoma,95452
+CA,Mendocino,95469
+CA,Mendocino,95427
+CA,Sonoma,95421
+CA,Yuba,95922
+CA,Yuba,95692
+CA,Yuba,95925
+CA,San Francisco,94122
+CA,Solano,95694
+CA,Contra Costa,94518
+CA,Tuolumne,95228
+CA,El Dorado,95664
+CA,San Joaquin,95202
+CA,Monterey,93925
+CA,El Dorado,95636
+CA,San Francisco,94133
+CA,Colusa,95979
+CA,Mendocino,95460
+CA,San Francisco,94108
+CA,Sutter,95993
+CA,Colusa,95970
+CA,Merced,93622
+CA,San Joaquin,95258
+CA,San Francisco,94117
+CA,Glenn,95920
+CA,Marin,94924
+CA,Yolo,95653
+CA,Marin,94971
+CA,Santa Clara,94301
+CA,Alameda,94583

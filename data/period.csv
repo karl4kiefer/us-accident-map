@@ -1,0 +1,6 @@
+period_id,sunrise_sunset,civil_twilight,nautical_twilight,astronomical_twilight
+1,Night,Night,Night,Night
+2,Night,Night,Night,Day
+3,Night,Night,Day,Day
+4,Night,Day,Day,Day
+5,Day,Day,Day,Day
