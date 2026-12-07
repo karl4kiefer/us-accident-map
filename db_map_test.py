@@ -1,9 +1,29 @@
 import folium
 from folium.plugins import MarkerCluster
-from flask import Flask, request, render_template_string
+from flask import Flask, request, render_template_string, g
 import mysql.connector
 
 app = Flask(__name__)
+
+DATABASE = {
+    'host': '100.72.56.93',
+    'port': '3306',
+    'user': 'testuser',
+    'password': 'password123!',
+    'database': 'AccidentDB'
+}
+
+def get_db():
+    if 'db' not in g:
+        g.db = mysql.connector.connect(**DATABASE)
+    return g.db
+
+@app.teardown_appcontext
+def close_db(exception):
+    db = g.pop('db', None)
+    if db is not None and db.is_connected():
+        db.close()
+
 PAGE = """
 <!doctype html><html><head><title>Accident Explorer</title>
 <style>
@@ -37,38 +57,45 @@ PAGE = """
 </body></html>
 """
 
-def filter_accidents(city, min_sev):
-    # rows = ACCIDENTS
-    # if city:
-    #     rows = [r for r in rows if r["City"].lower() == city.lower()]
-    # if min_sev:
-    #     rows = [r for r in rows if int(r["Severity"]) >= int(min_sev)]
-    # return rows
+def filter_accidents(city = None, min_sev = None, limit = 1000):
+    db = get_db()
+    cursor = db.cursor(dictionary=True)
 
-    #connect to mysql
-    connection = mysql.connector.connect(
-        host="100.72.56.93",
-        port=3306,
-        user="testuser",
-        password="password123!",
-        database="AccidentDB"
-    )
-    if connection.is_connected():
-        print("Success! Connected to MySQL server for filter")
+    conditions= []
+    params = []
 
-    cursor = connection.cursor(dictionary=True)
+    if city:
+        conditions.append("ad.City LIKE %s")
+        params.append(f"%{city.lower()}%")
+
+    if min_sev:
+        conditions.append("ac.Severity LIKE %s")
+        params.append(int(min_sev))
+
+    query = "SELECT ac.Accident_ID, ac.Severity, ac.Description, ac.Latitude, ac.Longitude, ad.City FROM Accident ac, Address ad"
+
+    if conditions:
+        query += " WHERE " + " AND ".join(conditions)
+        query += " AND ac.Zipcode = ad.Zipcode "
+
+    query += " LIMIT %s"
+    params.append(limit)
 
     # fetch coordinates
-    cursor.execute("SELECT ac.Accident_ID, ac.Severity, ac.Description, ac.Latitude, ac.Longitude, ad.City FROM Accident ac, Address ad WHERE ac.Zipcode = ad.Zipcode LIMIT 10000") #(city, min_sev)
+    cursor.execute(query, tuple(params)) #(city, min_sev)
     locations = cursor.fetchall()
     cursor.close()
-    connection.close()
-
     return locations
 
 def build_map(locations):
     # 3. Create Folium map and add markers
-    m = folium.Map(location=[38.2, -121.5], zoom_start=7)
+    if locations:
+        # Center the map on the first matching result
+        start_coords = [locations[0]["Latitude"], locations[0]["Longitude"]]
+    else:
+        # Fallback default if no results match
+        start_coords = [38.2, -121.5]
+    m = folium.Map(location=start_coords, zoom_start=7)
     cluster = MarkerCluster().add_to(m)
     for loc in locations:
         folium.Marker(
@@ -80,16 +107,16 @@ def build_map(locations):
     print("Clusters created.")
 
     return m._repr_html_()
-    # 4. Render map HTML in Flask
-    #map_html = m._repr_html_()
-    #return render_template_string("{{ map_html|safe }}", map_html=map_html)
 
 @app.route("/")
 def index():
     city = request.args.get("city", "").strip()
     min_sev = request.args.get("min_sev", "").strip()
-    locations = filter_accidents(city, min_sev)
-    return render_template_string(PAGE, city=city, min_sev=min_sev,rows=locations, map_html=build_map(locations))
+    locations = filter_accidents(city=city, min_sev=min_sev, limit=1000)
+    return render_template_string(PAGE, map_html=build_map(locations), city=city, min_sev=min_sev,rows=locations)
+
+def main():
+    app.run(debug=True)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    main()
