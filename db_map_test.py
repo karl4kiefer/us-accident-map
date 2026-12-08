@@ -37,8 +37,14 @@ PAGE = """
 </style></head><body>
 <header><b>US Accidents</b></header>
 <form method="get">
+  <label>Severity<br><input name="severity" type="number" min="1" max="4" value="{{ severity }}"></label>
+  <label>Street<br><input name="street" value="{{ street }}"></label>
   <label>City<br><input name="city" value="{{ city }}"></label>
-  <label>Min severity<br><input name="min_sev" type="number" min="1" max="4" value="{{ min_sev }}"></label>
+  <label>County<br><input name="county" value="{{ county }}"></label>
+  <label>State<br><input name="state" value="{{ state }}"></label>
+  <label>Zipcode<br><input name="zipcode" value="{{ zipcode }}"></label>
+  <label>Latitude<br><input name="latitude" type="number" min="-90" max="90" value="{{ latitude }}"></label>
+  <label>Longitude<br><input name="longitude" type="number" min="-180" max="180" value="{{ longitude }}"></label>
   <button style="background:#1d3557;color:white">Search</button>
   <span style="margin-left:auto; display:flex; gap:8px">
     <button type="button" style="background:#2a9d8f;color:white">Insert accident</button>
@@ -48,41 +54,78 @@ PAGE = """
 </form>
 <div class="map">{{ map_html|safe }}</div>
 <p style="margin:12px 20px">{{ rows|length }} accident(s)</p>
-<table>
-  <tr><th>ID</th><th>Time</th><th>Severity</th><th>City</th><th>Description</th></tr>
-  {% for r in rows[:50] %}
-  <tr><td>{{ r.ID }}</td><td>{{ r.Start_Time }}</td><td>{{ r.Severity }}</td><td>{{ r.City }}</td><td>{{ r.Description }}</td></tr>
-  {% endfor %}
-</table>
 </body></html>
 """
+# Testing if this is what causes the listing at the bottom of page
+# <table>
+#   <tr><th>ID</th><th>Time</th><th>Severity</th><th>City</th><th>Description</th></tr>
+#   {% for r in rows[:50] %}
+#   <tr><td>{{ r.ID }}</td><td>{{ r.Start_Time }}</td><td>{{ r.Severity }}</td><td>{{ r.City }}</td><td>{{ r.Description }}</td></tr>
+#   {% endfor %}
+# </table>
 
-def filter_accidents(city = None, min_sev = None, limit = 1000):
+def filter_accidents( severity = None, street = None, city = None, county = None, state = None, zipcode = None, latitude = None, longitude = None,  limit = None):
     db = get_db()
     cursor = db.cursor(dictionary=True)
 
     conditions= []
     params = []
 
-    if city:
+    #begin building select
+    query = "SELECT ac.Accident_ID, ac.Severity, ac.Time, ac.Street, ac.Description, ac.Latitude, ac.Longitude "
+
+    #begin building tables
+    query += " FROM Accident ac, Address ad "
+
+    if severity: #Accident
+        conditions.append("ac.Severity LIKE %s")
+        params.append(int(severity))
+
+    if street: #Accident
+        conditions.append("ac.Street LIKE %s")
+        params.append(f"%{street.lower()}%")
+
+    if city: #Address
+        query += ", Address ad "
+        conditions.append("ad.Zipcode = ac.Zipcode")
         conditions.append("ad.City LIKE %s")
         params.append(f"%{city.lower()}%")
 
-    if min_sev:
-        conditions.append("ac.Severity LIKE %s")
-        params.append(int(min_sev))
+    if county: #Region
+        query += ", Region re "
+        conditions.append("re.County = ac.County AND re.State = ac.State")
+        conditions.append("re.County LIKE %s")
+        params.append(f"%{county.lower()}%")
 
-    query = "SELECT ac.Accident_ID, ac.Severity, ac.Description, ac.Latitude, ac.Longitude, ad.City FROM Accident ac, Address ad"
+    if state: #Region
+        if not county:
+            query += ", Region re "
+            conditions.append("re.County = ac.County AND re.State = ac.State")
+        conditions.append("re.State LIKE %s")
+        params.append(f"%{state.lower()}%")
 
+    if zipcode: #Address/Accident
+        conditions.append("ad.Zipcode LIKE %s")
+        params.append(f"%{zipcode.lower()}%")
+
+    if latitude: #Accident/Accident
+        conditions.append("ac.Latitude LIKE %s")
+        params.append(float(latitude))
+
+    if longitude: #Accident/Accident
+        conditions.append("ac.Longitude LIKE %s")
+        params.append(float(longitude))
+
+    #begin building joins and conditions
+    query += " WHERE ac.Zipcode = ad.Zipcode "
     if conditions:
-        query += " WHERE " + " AND ".join(conditions)
-        query += " AND ac.Zipcode = ad.Zipcode "
-
-    query += " LIMIT %s"
-    params.append(limit)
+        query += " AND " + " AND ".join(conditions)
+    if limit:
+        query += " LIMIT %s"
+        params.append(limit)
 
     # fetch coordinates
-    cursor.execute(query, tuple(params)) #(city, min_sev)
+    cursor.execute(query, tuple(params)) #(city, severity)
     locations = cursor.fetchall()
     cursor.close()
     return locations
@@ -100,7 +143,7 @@ def build_map(locations):
     for loc in locations:
         folium.Marker(
             location=[loc["Latitude"], loc["Longitude"]],
-            popup=folium.Popup(f"<b>ID: {loc['Accident_ID']}<br>Severity: {loc['Severity']}<br>Description: {loc['Description']}", max_width=150)
+            popup=folium.Popup(f"<b>ID: {loc['Accident_ID']}<br>Severity: {loc['Severity']}<br>Date: {loc['Street']}<br>Date: {loc['Time']}<br>Description: {loc['Description']}", max_width=150)
             #popup=loc["Accident_ID", "Severity", "Description"]
         ).add_to(cluster)
 
@@ -110,10 +153,16 @@ def build_map(locations):
 
 @app.route("/")
 def index():
+    severity = request.args.get("severity", "").strip()
+    street = request.args.get("street", "").strip()
     city = request.args.get("city", "").strip()
-    min_sev = request.args.get("min_sev", "").strip()
-    locations = filter_accidents(city=city, min_sev=min_sev, limit=1000)
-    return render_template_string(PAGE, map_html=build_map(locations), city=city, min_sev=min_sev,rows=locations)
+    county = request.args.get("county", "").strip()
+    state = request.args.get("state", "").strip()
+    zipcode = request.args.get("zipcode", "").strip()
+    latitude = request.args.get("latitude", "").strip()
+    longitude = request.args.get("longitude", "").strip()
+    locations = filter_accidents(severity=severity, street=street, city=city, county=county, state=state, zipcode=zipcode, latitude=latitude, longitude=longitude, limit=10000)
+    return render_template_string(PAGE, map_html=build_map(locations), severity=severity, city=city, county=county, rows=locations)
 
 def main():
     app.run(debug=True)
