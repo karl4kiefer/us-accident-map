@@ -1,6 +1,7 @@
 import json
 import math
 from urllib.parse import urlencode
+import time
 
 import folium
 from folium.plugins import MarkerCluster
@@ -46,10 +47,14 @@ def close_db(exception):
 
 
 def run_query(sql, params=None, one=False):
+    print(f"Running: ${sql}")
+    start = time.perf_counter()
     cursor = get_db().cursor(dictionary=True)
     cursor.execute(sql, params)
     rows = cursor.fetchall()
     cursor.close()
+    elapsed = time.perf_counter() - start
+    print(f"Elapsed time: {elapsed:.4f} seconds")
     if one:
         return rows[0] if rows else None
     return rows
