@@ -73,9 +73,11 @@ def load_schema():
         return SCHEMA
     accident = table_columns("Accident")
     location = table_columns("Location")
+    infrastructure = table_columns("Infrastructure")
     SCHEMA.update(
         accident=accident,
         location=location,
+        infrastructure=infrastructure,
         region=bool(table_columns("Region")),
         address=bool(table_columns("Address")),
         belongs=bool(table_columns("Belongs")),
@@ -126,6 +128,8 @@ def from_clause():
         sql += " LEFT JOIN Observed_Weather ow ON ow.Observed_ID = ac.Observed_ID"
     if schema["period"]:
         sql += " LEFT JOIN Period pe ON pe.Period_ID = ac.Period_ID"
+    if schema["infrastructure"]:
+        sql += " LEFT JOIN Infrastructure inf ON inf.Infrastructure_ID = ac.Infrastructure_ID"
     return sql
 
 
@@ -146,9 +150,16 @@ def read_filters(args):
     for value in args.getlist("severity"):
         if value in ("1", "2", "3", "4"):
             severity.append(int(value))
+
+    infrastructure = []
+    for value in args.getlist("infrastructure"):
+        if value in ("Traffic_Calming", "Traffic_Signal", "Roundabout", "Give_Way", "Junction", "Crossing", "Railway", "Amenity", "No_Exit", "Station", "Bump", "Stop"):
+            infrastructure.append(value)
+
     return {
         "q": args.get("q", "").strip(),
         "severity": severity,
+        "infrastructure": infrastructure,
         "state": args.get("state", "").strip(),
         "date_from": args.get("date_from", "").strip(),
         "date_to": args.get("date_to", "").strip(),
@@ -202,6 +213,11 @@ def where_clause(filters):
     if filters["severity"]:
         conditions.append("ac.Severity IN (" + ", ".join(["%s"] * len(filters["severity"])) + ")")
         params += filters["severity"]
+
+    if filters["infrastructure"]:
+        for selected in filters["infrastructure"]:
+            conditions.append(f"inf.{selected} = %s")
+            params += '1'
 
     if filters["state"] and col("State"):
         conditions.append("ac.State = %s")
@@ -300,7 +316,7 @@ def active_chips(filters):
 
 def count_filters(filters):
     keys = ["state", "date_from", "date_to", "weather", "daylight", "street", "city", "county", "zipcode"]
-    count = len(filters["severity"]) + sum(1 for k in keys if filters[k])
+    count = len(filters["severity"]) + sum(1 for k in keys if filters[k]) + len(filters["infrastructure"])
     if near_point(filters):
         count += 1
     return count
@@ -498,6 +514,13 @@ def form_severity():
     return int(value)
 
 
+def form_infrastructure():
+    value = form_value("infrastructure")
+    if value not in ("Traffic_Calming", "Traffic_Signal", "Roundabout", "Give_Way", "Junction", "Crossing", "Railway", "Amenity", "No_Exit", "Station", "Bump", "Stop"):
+        raise ValueError("Select type.")
+    return value
+
+
 def form_float(name, low, high, label):
     value = form_value(name)
     if value is None:
@@ -688,6 +711,10 @@ PAGE = """
   .sev-group input { display: none }
   .sev-group label.pill { margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; color: #1f2933; border: 1px solid var(--line); border-radius: 7px; padding: 7px 11px; cursor: pointer; display: flex; align-items: center; gap: 6px; background: #fff }
   .sev-group input:checked + label.pill { border-color: var(--navy); background: #eef3f9; font-weight: 600 }
+  .inf-group { display: flex; gap: 6px }
+  .inf-group input { display: none }
+  .inf-group label.pill { margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; color: #1f2933; border: 1px solid var(--line); border-radius: 7px; padding: 7px 11px; cursor: pointer; display: flex; align-items: center; gap: 6px; background: #fff }
+  .inf-group input:checked + label.pill { border-color: var(--navy); background: #eef3f9; font-weight: 600 }
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.2) }
   .filter-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 2px 0 }
@@ -726,6 +753,7 @@ PAGE = """
   td.loc { min-width: 150px }
   td.actions form { display: inline }
   .sev { display: inline-block; min-width: 26px; text-align: center; border-radius: 6px; padding: 2px 7px; font-weight: 700; font-size: 12.5px; color: #111 }
+  .inf { display: inline-block; min-width: 26px; text-align: center; border-radius: 6px; padding: 2px 7px; font-weight: 700; font-size: 12.5px; color: #111 }
   .empty { padding: 40px; text-align: center; color: var(--muted) }
   .more { padding: 14px; text-align: center; color: var(--muted); font-size: 13px }
   .more .btn { margin-left: 8px }
@@ -837,6 +865,16 @@ PAGE = """
       <div class="field">
         <label>Within (miles)</label>
         <input name="radius" type="number" step="any" min="0.1" value="{{ f.radius }}" placeholder="5">
+      </div>
+      <div class="section next">Infrastructure</div>
+      <div class="field">
+        <label>Types</label>
+        <div class="inf-group">
+          {% for i in ['Traffic_Calming', 'Traffic_Signal', 'Roundabout', 'Give_Way', 'Junction', 'Crossing', 'Railway', 'Amenity', 'No_Exit', 'Station', 'Bump', 'Stop'] %}
+          <input type="checkbox" name="infrastructure" value="{{ i }}" id="inf{{ i }}" {{ 'checked' if i in f.infrastructure }}>
+          <label class="pill" for="inf{{ i }}">{{ i }}</label>
+          {% endfor %}
+        </div>
       </div>
       <div class="filter-actions">
         <a class="btn btn-light" href="{{ url_for('index', q=f.q) if f.q else url_for('index') }}">Reset filters</a>
