@@ -53,8 +53,8 @@ def close_db(exception):
 
 
 def run_query(sql, params=None, one=False):
-    print(sql)
-    print(params)
+    #print(sql)     #testing
+    #print(params)
 
     print(f"Running: ${sql}")
     start = time.perf_counter()
@@ -526,7 +526,7 @@ def form_severity():
 def form_infrastructure():
     value = form_value("infrastructure")
     if value not in ("Traffic_Calming", "Traffic_Signal", "Roundabout", "Give_Way", "Junction", "Crossing", "Railway", "Amenity", "No_Exit", "Station", "Bump", "Stop"):
-        raise ValueError("Select type.")
+        return None
     return value
 
 
@@ -720,9 +720,9 @@ PAGE = """
   .sev-group input { display: none }
   .sev-group label.pill { margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; color: #1f2933; border: 1px solid var(--line); border-radius: 7px; padding: 7px 11px; cursor: pointer; display: flex; align-items: center; gap: 6px; background: #fff }
   .sev-group input:checked + label.pill { border-color: var(--navy); background: #eef3f9; font-weight: 600 }
-  .inf-group { display: flex; gap: 6px }
+  .inf-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, max-content)); gap: 6px; width: 100% }
   .inf-group input { display: none }
-  .inf-group label.pill { margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; color: #1f2933; border: 1px solid var(--line); border-radius: 7px; padding: 7px 11px; cursor: pointer; display: flex; align-items: center; gap: 6px; background: #fff }
+  .inf-group label.pill { margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; color: #1f2933; border: 1px solid var(--line); border-radius: 7px; padding: 7px 11px; cursor: pointer; display: inline-flex; flex: 0 0 auto; align-items: center; white-space: nowrap; gap: 6px; background: #fff }
   .inf-group input:checked + label.pill { border-color: var(--navy); background: #eef3f9; font-weight: 600 }
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.2) }
   .filter-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end }
@@ -881,7 +881,7 @@ PAGE = """
         <div class="inf-group">
           {% for i in ['Traffic_Calming', 'Traffic_Signal', 'Roundabout', 'Give_Way', 'Junction', 'Crossing', 'Railway', 'Amenity', 'No_Exit', 'Station', 'Bump', 'Stop'] %}
           <input type="checkbox" name="infrastructure" value="{{ i }}" id="inf{{ i }}" {{ 'checked' if i in f.infrastructure }}>
-          <label class="pill" for="inf{{ i }}">{{ i }}</label>
+          <label class="pill" for="inf{{ i }}">{{ i | replace("_", " ")}}</label>
           {% endfor %}
         </div>
       </div>
