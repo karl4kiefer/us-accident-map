@@ -1,3 +1,9 @@
+########################################################
+# Final Project: US Accident Map
+# us_accident_map.py: complete project
+# Authors: Karl Kiefer, Nicholas Price, Aidan Vesto
+# Date: Dec 12, 2026
+#######################################################
 import json
 import math
 from urllib.parse import urlencode
@@ -12,7 +18,7 @@ app = Flask(__name__)
 app.secret_key = "us-accident-map"
 
 DATABASE = {
-    'host': '100.72.56.93',
+    'host': '100.72.56.93', #ip address of server
     'port': 3306,
     'user': 'testuser',
     'password': 'password123!',
@@ -47,6 +53,9 @@ def close_db(exception):
 
 
 def run_query(sql, params=None, one=False):
+    print(sql)
+    print(params)
+
     print(f"Running: ${sql}")
     start = time.perf_counter()
     cursor = get_db().cursor(dictionary=True)

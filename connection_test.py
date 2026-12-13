@@ -1,7 +1,14 @@
+########################################################
+# Final Project: US Accident Map
+# connection_test.py: test connection to database
+# Authors: Karl Kiefer, Nicholas Price, Aidan Vesto
+# Date: Dec 12, 2026
+#######################################################
+
 import mysql.connector
 
 conn = mysql.connector.connect(
-    host = "100.72.56.93",
+    host = "100.72.56.93", #ip address of server
     port = 3306,
     user = "testuser",
     password = "password123!",
